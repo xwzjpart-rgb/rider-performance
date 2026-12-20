@@ -37,7 +37,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <style>
 .app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .photo{position:relative;overflow:hidden;background:var(--kaki-deep)}
-.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center 42%;transition:opacity .5s}
+.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center 42%;opacity:0;transition:opacity .9s ease}
+.photo .ph.on{opacity:1}
 .photo .ph.empty{
   background:
     radial-gradient(120% 80% at 20% 10%,rgba(237,227,213,.22),transparent 60%),
@@ -107,7 +108,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
   .app{--phh:clamp(96px,15dvh,150px);grid-template-columns:1fr;grid-template-rows:var(--phh) minmax(0,1fr)}
   .app[data-s=cover]{--phh:clamp(230px,46dvh,440px)}
   .app[data-s=cover] .photo .ph{background-position:center 50%}
-  .photo .ph{transition:none}
+  .photo .ph{background-position:center 44%}
   .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,28,.5),transparent 30%);pointer-events:none;z-index:1}
 .photo .brand{left:20px;top:18px}
   .photo .slot-label{bottom:20px}
@@ -127,7 +128,8 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
   <aside class="photo" aria-hidden="true">
     <div class="progress"><i id="bar"></i></div>
     <div class="brand">PAULYNE × SPUR</div>
-    <div class="ph empty" id="ph"></div>
+    <div class="ph" id="phA"></div>
+    <div class="ph" id="phB"></div>
     <div class="slot-label" id="slotLabel">Emplacement photo</div>
   </aside>
   <main class="stage">
@@ -178,10 +180,21 @@ let dir = 1;
 
 function save(){ try{ window.claude?.hot?.snapshot(() => S); }catch(e){} }
 
+let phCur = "", phFront = "A";
 function setPhoto(key){
-  const ph = el("ph"), url = PHOTOS[key];
-  if(url){ ph.className="ph"; ph.style.backgroundImage = `url("${url}")`; el("slotLabel").style.display="none"; }
-  else   { ph.className="ph empty"; ph.style.backgroundImage=""; el("slotLabel").style.display=""; }
+  // Chaque écran peut avoir sa photo ; sans photo propre, on garde celle de la couverture.
+  const url = PHOTOS[key] || PHOTOS.cover || "";
+  if(url === phCur && phCur !== "") return;
+  phCur = url;
+  const next = phFront === "A" ? "B" : "A", nEl = el("ph"+next), fEl = el("ph"+phFront);
+  if(url){
+    nEl.className = "ph"; nEl.style.backgroundImage = `url("${url}")`;
+    el("slotLabel").style.display = "none";
+  } else {
+    nEl.className = "ph empty"; nEl.style.backgroundImage = ""; el("slotLabel").style.display = "";
+  }
+  void nEl.offsetWidth;
+  nEl.classList.add("on"); fEl.classList.remove("on"); phFront = next;
 }
 
 function valid(q){
