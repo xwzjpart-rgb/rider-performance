@@ -388,7 +388,7 @@ function endHTML(){
     <p class="thanks">Vos réponses vont me permettre de mieux comprendre vos besoins et les exigences physiques de votre quotidien professionnel.</p>
     ${prog}
     <dl class="recap" aria-label="Récapitulatif de vos réponses">
-      <div class="row"><dt>Votre profil</dt><dd>${esc(act||"")}<br><span class="sub">${esc(a.q3||"")} jours par semaine · ${esc(a.q2||"")} chevaux par jour</span></dd></div>
+      <div class="row"><dt>Votre profil</dt><dd>${esc(act||"")}<br><span class="sub">${esc(a.q3||"")} jours par semaine · chevaux par jour : ${esc(a.q2||"")}</span></dd></div>
       <div class="row"><dt>Ce qui coince</dt><dd>${diffHTML}</dd></div>
       <div class="row"><dt>Priorité</dt><dd>${esc(a.q6||"")}</dd></div>
       <div class="row"><dt>Votre rythme</dt><dd>${esc(a.q8||"")}<br><span class="sub">${esc(a.q7||"")}</span></dd></div>
