@@ -30,7 +30,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 <style>
 .app{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .photo{position:relative;overflow:hidden;background:var(--kaki-deep)}
-.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .5s}
+.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center 42%;transition:opacity .5s}
 .photo .ph.empty{
   background:
     radial-gradient(120% 80% at 20% 10%,rgba(237,227,213,.22),transparent 60%),
@@ -39,6 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 }
 .photo .ph.empty::after{content:"";position:absolute;inset:22px;border:1.5px dashed rgba(247,241,232,.4);border-radius:14px}
 .photo .slot-label{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:rgba(247,241,232,.8);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,28,.5),transparent 30%);pointer-events:none;z-index:1}
 .photo .brand{position:absolute;left:32px;top:28px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--paper);z-index:2}
 .progress{position:absolute;left:0;right:0;top:0;height:5px;background:rgba(74,63,54,.12);z-index:5}
 .progress i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s cubic-bezier(.3,.7,.2,1)}
@@ -97,7 +98,8 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
   body{font-size:16px}
   .cover h1{font-size:8.2vw}
   .app{grid-template-columns:1fr;grid-template-rows:clamp(110px,19vh,190px) minmax(0,1fr)}
-  .photo .brand{left:20px;top:18px}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,28,.5),transparent 30%);pointer-events:none;z-index:1}
+.photo .brand{left:20px;top:18px}
   .photo .slot-label{bottom:20px}
   .photo .ph.empty::after{inset:12px}
   .scroller{padding-top:22px}
@@ -131,7 +133,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 <script>
 /* ───────── Réglages ───────── */
 // Photos : mettre une URL ou une image encodée pour chaque écran (vide = emplacement réservé).
-const PHOTOS = { cover:"", q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", end:"" };
+const PHOTOS = { cover:"images/cover.jpg", q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", end:"" };
 
 // Envoi vers le Google Form existant : les réponses arrivent dans la même feuille.
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdzZzDCckfH3AuuIdete4HMzFji1hXc7rwT49mYmbFfK97-BQ/formResponse";
