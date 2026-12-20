@@ -77,7 +77,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 </style>
 
 <style>
-.cover h1{font-stretch:125%;font-weight:900;font-size:clamp(44px,8vw,92px);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin:6px 0 24px}
+.cover h1{font-stretch:125%;font-weight:900;font-size:clamp(28px,4.4vw,60px);white-space:nowrap;line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin:6px 0 24px}
 .cover h1 em{font-style:normal;color:var(--terra)}
 .cover .lead{font-size:clamp(19px,2.2vw,23px);line-height:1.35;max-width:30ch;font-weight:500}
 .cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
@@ -95,6 +95,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 .sending{margin-top:20px;color:var(--ink-soft);font-size:14px}
 @media (max-width:820px){
   body{font-size:16px}
+  .cover h1{font-size:8.2vw}
   .app{grid-template-columns:1fr;grid-template-rows:clamp(110px,19vh,190px) minmax(0,1fr)}
   .photo .brand{left:20px;top:18px}
   .photo .slot-label{bottom:20px}
@@ -190,7 +191,7 @@ function render(){
     setPhoto("cover");
     scr.innerHTML = `<section class="${cls} cover">
       <div class="eyebrow">Questionnaire · Cavaliers &amp; professionnels</div>
-      <h1>Rider<br><em>Perfor&shy;mance</em></h1>
+      <h1>Rider<br><em>Performance</em></h1>
       <p class="lead">Votre corps est votre premier outil de travail.</p>
       <div class="meta"><span class="chip">2 minutes</span><span class="chip">8 questions</span></div>
       <p class="hint" style="margin:0 0 4px;max-width:42ch">Un questionnaire rapide pour comprendre vos contraintes physiques, vos objectifs et les besoins liés à votre activité équestre.</p>
