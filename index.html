@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#EDE3D5">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rider Performance</title>
 <meta name="claude:search" content="Questionnaire immersif en plein écran pour cavaliers et professionnels équestres, une question par écran. On choisit ses réponses sur de grandes cartes, puis on obtient un récapitulatif personnalisé. Palette beige, kaki, taupe et terracotta, avec des emplacements pour photos. Proche d'un Typeform.">
@@ -12,6 +13,8 @@
 <meta property="og:url" content="https://xwzjpart-rgb.github.io/rider-performance/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Votre corps est votre premier outil de travail. Un questionnaire rapide de 2 minutes pour les cavaliers et professionnels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%237B7C56%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23F7F1E8%27%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preload" as="image" href="images/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
@@ -27,7 +30,7 @@
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overscroll-behavior:none}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .photo .ph.empty::after{content:"";position:absolute;inset:22px;border:1.5px dashed rgba(247,241,232,.4);border-radius:14px}
 .photo .slot-label{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:rgba(247,241,232,.8);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
 .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,28,.5),transparent 30%);pointer-events:none;z-index:1}
-.photo .brand{position:absolute;left:32px;top:28px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--paper);z-index:2}
+.photo .brand{position:absolute;left:32px;top:max(28px,calc(env(safe-area-inset-top) + 14px));font-family:var(--display);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--paper);z-index:2}
 .progress{position:absolute;left:0;right:0;top:0;height:5px;background:rgba(74,63,54,.12);z-index:5}
 .progress i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s cubic-bezier(.3,.7,.2,1)}
 .stage{position:relative;min-width:0;display:flex;flex-direction:column;height:100%}
@@ -65,7 +68,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 .opts{display:grid;gap:10px;margin-top:26px}
 .opts.two{grid-template-columns:1fr 1fr}
 .opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;transition:transform .15s,border-color .15s,background .2s,color .2s}
-.opt:hover{border-color:var(--kaki);transform:translateY(-1px)}
+@media (hover:hover){.opt:hover{border-color:var(--kaki);transform:translateY(-1px)}}
 .opt .key{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-soft);transition:inherit}
 .opt .txt{flex:1;font-weight:500;line-height:1.3}
 .opt[aria-checked=true]{background:var(--kaki-deep);border-color:var(--kaki-deep);color:var(--paper)}
@@ -74,7 +77,8 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 .opt[aria-checked=true] .key::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .other{display:none;margin-top:-2px}
 .other.on{display:block}
-.other input{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--kaki);background:var(--paper);font:inherit;color:var(--ink)}
+.field{width:100%;padding:15px 16px;border-radius:12px;border:1.5px solid var(--kaki);background:var(--paper);font:inherit;font-size:16px;color:var(--ink)}
+.field::placeholder{color:#A39685}
 .nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(20px,5vw,72px) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
 .btn{padding:14px 26px;border-radius:999px;font-weight:700;letter-spacing:.02em;transition:transform .15s,opacity .2s,background .2s}
 .btn.primary{background:var(--ink);color:var(--paper)}
@@ -83,6 +87,11 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 .btn.ghosty{color:var(--ink-soft);padding-left:4px}
 .btn.ghosty:hover{color:var(--ink)}
 .kbd{color:var(--ink-soft);font-size:13px}
+.recap .sub{color:var(--ink-soft);font-weight:400;font-size:15px}
+.failbox{margin:0 0 22px;padding:16px;border-radius:14px;background:var(--paper);border:1.5px solid var(--terra)}
+.failbox p{margin-bottom:12px}
+#status.bad .eyebrow{color:var(--terra)}
+#qt:focus{outline:none}
 </style>
 
 <style>
@@ -144,11 +153,16 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
 
 <script>
 /* ───────── Réglages ───────── */
-// Photos : mettre une URL ou une image encodée pour chaque écran (vide = emplacement réservé).
-const PHOTOS = { cover:"images/cover.jpg", q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", end:"" };
+// Photos : une URL par écran. Sans photo propre, un écran garde celle de la couverture (fondu entre deux photos différentes).
+const PHOTOS = { cover:"images/cover.jpg", email:"", q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", end:"" };
 
-// Envoi vers le Google Form existant : les réponses arrivent dans la même feuille.
+// Envoi vers le Google Form : les réponses arrivent dans la feuille et par mail.
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdzZzDCckfH3AuuIdete4HMzFji1hXc7rwT49mYmbFfK97-BQ/formResponse";
+
+// Écran « adresse e-mail » avant le questionnaire. Prévisualisable avec ?email=1 tant que le programme n'est pas prêt.
+const EMAIL_ENTRY = 180504775, CONSENT_ENTRY = 1361715802;        // identifiants des champs du formulaire Google
+const PROGRAM_READY = false;                            // passer à true quand le mail du programme est actif
+const EMAIL_ON = (EMAIL_ENTRY !== null && PROGRAM_READY) || new URLSearchParams(location.search).has("email");
 
 const NONE4 = "Aucune difficulté particulière";
 const NONE5 = "Je ne ressens pas de difficulté particulière";
@@ -156,10 +170,10 @@ const NONE5 = "Je ne ressens pas de difficulté particulière";
 const Q = [
   { id:"q1", entry:919995428, chap:"Votre activité", title:"Quelle est votre activité ?", type:"one", other:true,
     opts:["Enseignant(e)","Cavalier(e) professionnel(le)","Cavalier(e) de commerce / valorisation","Cavalier(e) de compétition"] },
-  { id:"q2", entry:2129677923, chap:"Votre activité", title:"Combien de chevaux montez-vous par jour ?", type:"one",
-    opts:["1 à 3","4 à 6","7 à 10","Plus de 10"], cols:2 },
   { id:"q3", entry:352247313, chap:"Votre activité", title:"Combien de jours par semaine montez-vous ?", type:"one",
     opts:["1 à 2","3 à 4","5 à 6","7 (tous les jours)"], cols:2 },
+  { id:"q2", entry:2129677923, chap:"Votre activité", title:"Combien de chevaux montez-vous par jour ?", type:"one",
+    opts:["1 ou moins","2 à 3","4 à 6","7 à 10","Plus de 10"], cols:2 },
   { id:"q4", entry:2003018880, chap:"Votre corps à cheval", title:"Quelles difficultés physiques rencontrez-vous ?", hint:"Plusieurs réponses possibles.", type:"many", none:NONE4,
     opts:["Manque de stabilité / fixité","Manque de mobilité du bassin","Manque de force / gainage","Déséquilibre droite / gauche","Fatigue physique / endurance","Douleurs ou inconforts","Difficulté à dissocier mes aides",NONE4] },
   { id:"q5", entry:1233161713, chap:"Votre corps à cheval", title:"À quel moment ressentez-vous le plus ces difficultés ?", type:"one",
@@ -171,89 +185,118 @@ const Q = [
   { id:"q8", entry:1783614805, chap:"Vos objectifs", title:"Combien de temps pouvez-vous consacrer à votre préparation physique ?", type:"one",
     opts:["15 à 20 minutes, 2 fois par semaine","30 minutes, 2 fois par semaine","30 à 45 minutes, 3 fois par semaine","Plus de 45 minutes","Plusieurs créneaux de 5 minutes dans la journée"] }
 ];
+const N = Q.length;                 // 8 questions
+const OFF = EMAIL_ON ? 2 : 1;       // numéro d'écran de la première question (0 = couverture, 1 = e-mail si activé)
+const END = OFF + N;                // numéro de l'écran final
+const EMAIL_STEP = EMAIL_ON ? 1 : -1;
+const qAt = s => (s >= OFF && s < END) ? Q[s-OFF] : null;
 
 /* ───────── État ───────── */
-let S = { step:0, ans:{}, other:"", sent:false };   // step 0 = couverture, 1..8 = questions, 9 = fin
+const KEY = "rp_state_v2_" + OFF;
+let S = { step:0, ans:{}, other:"", email:"", consent:false, auto5:false };
+let sendState = "idle";             // idle | sending | ok | fail
+let dir = 1;
 const el = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let dir = 1;
+const emailOK = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
 
-function save(){ try{ window.claude?.hot?.snapshot(() => S); }catch(e){} }
+function save(){ try{ if(S.step>0 && S.step<END) localStorage.setItem(KEY, JSON.stringify(S)); else localStorage.removeItem(KEY); }catch(e){} }
+function load(){ try{ const d = JSON.parse(localStorage.getItem(KEY)||"null"); if(d && d.step>0 && d.step<END) S = Object.assign(S,d); }catch(e){} }
 
+/* Photo : deux calques pour un fondu doux. */
 let phCur = "", phFront = "A";
 function setPhoto(key){
-  // Chaque écran peut avoir sa photo ; sans photo propre, on garde celle de la couverture.
   const url = PHOTOS[key] || PHOTOS.cover || "";
   if(url === phCur && phCur !== "") return;
   phCur = url;
   const next = phFront === "A" ? "B" : "A", nEl = el("ph"+next), fEl = el("ph"+phFront);
-  if(url){
-    nEl.className = "ph"; nEl.style.backgroundImage = `url("${url}")`;
-    el("slotLabel").style.display = "none";
-  } else {
-    nEl.className = "ph empty"; nEl.style.backgroundImage = ""; el("slotLabel").style.display = "";
-  }
+  if(url){ nEl.className = "ph"; nEl.style.backgroundImage = `url("${url}")`; el("slotLabel").style.display = "none"; }
+  else   { nEl.className = "ph empty"; nEl.style.backgroundImage = ""; el("slotLabel").style.display = ""; }
   void nEl.offsetWidth;
   nEl.classList.add("on"); fEl.classList.remove("on"); phFront = next;
 }
 
-function valid(q){
+function valid(){
+  const s = S.step;
+  if(s === EMAIL_STEP) return emailOK(S.email) && S.consent;
+  const q = qAt(s); if(!q) return true;
   const a = S.ans[q.id];
   if(q.type==="many") return Array.isArray(a) && a.length>0;
   if(!a) return false;
   if(q.other && a==="__other__") return S.other.trim().length>0;
   return true;
 }
+function refreshNext(){ el("next").disabled = !valid(); }
 
 function render(){
-  const s = S.step, scr = el("screen");
-  const cls = "screen" + (dir<0 ? " back" : "");
+  const s = S.step, scr = el("screen"), cls = "screen" + (dir<0 ? " back" : "");
   el("app").dataset.s = (s===0) ? "cover" : "q";
-  el("bar").style.width = Math.min(s,8)/8*100 + "%";
-  el("nav").style.display = (s===9) ? "none" : "";
+  el("bar").style.width = Math.min(s,END)/END*100 + "%";
+  el("nav").style.display = (s===END) ? "none" : "";
   el("prev").style.visibility = (s===0) ? "hidden" : "visible";
+  const q = qAt(s);
 
   if(s===0){
     setPhoto("cover");
     scr.innerHTML = `<section class="${cls} cover">
       <div class="eyebrow">Questionnaire · Cavaliers &amp; professionnels</div>
-      <h1>Rider<br><em>Performance</em></h1>
+      <h1 id="qt" tabindex="-1">Rider<br><em>Performance</em></h1>
       <p class="lead">Votre corps est votre premier outil de travail.</p>
       <div class="meta"><span class="chip">2 minutes</span><span class="chip">8 questions</span></div>
       <p class="hint" style="margin:0 0 4px;max-width:42ch">Un questionnaire rapide pour comprendre vos contraintes physiques, vos objectifs et les besoins liés à votre activité équestre.</p>
     </section>`;
     el("next").textContent = "Commencer"; el("next").disabled = false;
     el("kbd").textContent = "Appuyez sur Entrée ↵";
-  } else if(s>=1 && s<=8){
-    const q = Q[s-1];
+  } else if(s===EMAIL_STEP){
+    setPhoto("email");
+    scr.innerHTML = `<section class="${cls}">
+      <div class="eyebrow">Avant de commencer</div>
+      <h2 id="qt" tabindex="-1">${PROGRAM_READY ? "Où vous envoyer votre programme ?" : "Votre adresse e-mail"}</h2>
+      <p class="hint">${PROGRAM_READY ? "Vous le recevez dès que vous avez répondu, et Pauline pourra vous recontacter." : "Pour que Pauline puisse vous recontacter."}</p>
+      <div class="opts">
+        <input id="emailTxt" class="field" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="prenom@exemple.fr" aria-label="Votre adresse e-mail" value="${esc(S.email)}">
+        <button type="button" class="opt" id="consent" role="checkbox" aria-checked="${S.consent}"><span class="key"><span>✓</span></span><span class="txt">J’accepte de recevoir des e-mails de PAULYNE × SPUR. Je peux me désinscrire à tout moment.</span></button>
+      </div>
+    </section>`;
+    el("next").textContent = "Continuer";
+    el("kbd").textContent = "Entrée ↵ pour continuer";
+    el("emailTxt").addEventListener("input", e => { S.email = e.target.value; refreshNext(); save(); });
+    el("emailTxt").addEventListener("focus", e => setTimeout(() => e.target.scrollIntoView({block:"center",behavior:"smooth"}), 300));
+    el("consent").addEventListener("click", () => { S.consent = !S.consent; el("consent").setAttribute("aria-checked", S.consent); refreshNext(); save(); });
+    refreshNext();
+  } else if(q){
     setPhoto(q.id);
-    const a = S.ans[q.id];
-    const keys = "ABCDEFGH";
+    const a = S.ans[q.id], idx = s-OFF, keys = "ABCDEFGH";
     const opts = q.opts.map((o,i)=>{
       const on = q.type==="many" ? (a||[]).includes(o) : a===o;
       return `<button type="button" class="opt" role="${q.type==="many"?"checkbox":"radio"}" aria-checked="${on}" data-v="${esc(o)}"><span class="key"><span>${keys[i]}</span></span><span class="txt">${esc(o)}</span></button>`;
     }).join("");
     const otherOn = a==="__other__";
     const otherBtn = q.other ? `<button type="button" class="opt" role="radio" aria-checked="${otherOn}" data-v="__other__"><span class="key"><span>${keys[q.opts.length]}</span></span><span class="txt">Autre</span></button>
-      <div class="other ${otherOn?"on":""}"><input id="otherTxt" type="text" placeholder="Précisez votre activité" value="${esc(S.other)}" aria-label="Précisez votre activité" autocomplete="off"></div>` : "";
+      <div class="other ${otherOn?"on":""}"><input id="otherTxt" class="field" type="text" placeholder="Précisez votre activité" value="${esc(S.other)}" aria-label="Précisez votre activité" autocomplete="off"></div>` : "";
     scr.innerHTML = `<section class="${cls}">
-      <div class="ghost" aria-hidden="true">${String(s).padStart(2,"0")}</div>
-      <div class="eyebrow">${esc(q.chap)} · ${s} sur 8</div>
-      <h2 id="qt">${esc(q.title)}</h2>
+      <div class="ghost" aria-hidden="true">${String(idx+1).padStart(2,"0")}</div>
+      <div class="eyebrow">${esc(q.chap)} · ${idx+1} sur ${N}</div>
+      <h2 id="qt" tabindex="-1">${esc(q.title)}</h2>
       ${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}
       <div class="opts ${q.cols===2?"two":""}" role="${q.type==="many"?"group":"radiogroup"}" aria-labelledby="qt">${opts}${otherBtn}</div>
     </section>`;
-    el("next").textContent = s===8 ? "Envoyer" : "Continuer";
-    el("next").disabled = !valid(q);
+    el("next").textContent = idx===N-1 ? "Envoyer" : "Continuer";
     el("kbd").textContent = q.type==="many" ? "Touches A à H pour cocher · Entrée ↵" : "Touches A à H pour choisir";
     scr.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => pick(q, b.dataset.v)));
     const ot = el("otherTxt");
-    if(ot) ot.addEventListener("input", e => { S.other = e.target.value; el("next").disabled = !valid(q); save(); });
+    if(ot){
+      ot.addEventListener("input", e => { S.other = e.target.value; refreshNext(); save(); });
+      ot.addEventListener("focus", e => setTimeout(() => e.target.scrollIntoView({block:"center",behavior:"smooth"}), 300));
+    }
+    refreshNext();
   } else {
     setPhoto("end");
     scr.innerHTML = endHTML();
+    el("retry")?.addEventListener("click", () => submit());
   }
   el("scroller").scrollTop = 0;
+  try{ el("qt")?.focus({preventScroll:true}); }catch(e){}
   save();
 }
 
@@ -267,8 +310,10 @@ function pick(q, v){
   } else {
     S.ans[q.id] = v;
     refreshSelection(q);
-    if(!(q.other && v==="__other__")){ setTimeout(() => { if(S.step===Q.indexOf(q)+1) go(1); }, 260); }
-    else setTimeout(() => el("otherTxt")?.focus(), 50);
+    if(!(q.other && v==="__other__")){
+      const expected = Q.indexOf(q) + OFF;
+      setTimeout(() => { if(S.step===expected && valid()) go(1); }, 260);
+    } else setTimeout(() => el("otherTxt")?.focus(), 50);
   }
   save();
 }
@@ -279,23 +324,30 @@ function refreshSelection(q){
     b.setAttribute("aria-checked", q.type==="many" ? (a||[]).includes(v) : a===v);
   });
   document.querySelector(".other")?.classList.toggle("on", a==="__other__");
-  el("next").disabled = !valid(q);
+  refreshNext();
 }
 
 function go(d){
   let t = S.step + d;
-  // Pas de difficulté physique : la question 5 n'a plus de sens, on la passe.
-  if(t===5 && (S.ans.q4||[]).length===1 && S.ans.q4[0]===NONE4){ S.ans.q5 = NONE5; t += d; }
+  const q5step = Q.findIndex(x => x.id==="q5") + OFF;
+  const noneOnly = (S.ans.q4||[]).length===1 && S.ans.q4[0]===NONE4;
+  if(t===q5step){
+    if(noneOnly){ S.ans.q5 = NONE5; S.auto5 = true; t += d; }          // pas de difficulté : question 5 sans objet
+    else if(S.auto5){ delete S.ans.q5; S.auto5 = false; }
+  }
   if(t<0) return;
   dir = d; S.step = t;
-  if(t===9) { render(); submit(); return; }
   render();
+  if(t===END) submit();
 }
 
 /* ───────── Envoi ───────── */
-async function submit(){
-  if(S.sent) return;
+function buildBody(){
   const fd = new FormData();
+  if(EMAIL_ON && EMAIL_ENTRY!==null){
+    fd.append("entry."+EMAIL_ENTRY, S.email.trim());
+    if(S.consent && CONSENT_ENTRY!==null) fd.append("entry."+CONSENT_ENTRY, "J'accepte de recevoir des e-mails de PAULYNE X SPUR. Je peux me désinscrire à tout moment.");
+  }
   Q.forEach(q => {
     const a = S.ans[q.id];
     if(q.type==="many") (a||[]).forEach(v => fd.append("entry."+q.entry, v));
@@ -303,8 +355,24 @@ async function submit(){
     else if(a) fd.append("entry."+q.entry, a);
   });
   fd.append("pageHistory","0,1,2");
-  try{ await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:fd}); S.sent = true; }catch(e){ /* l'envoi n'est possible que depuis la version hébergée */ }
-  save();
+  return fd;
+}
+async function submit(){
+  if(sendState==="sending" || sendState==="ok") return;
+  sendState = "sending"; paintStatus();
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+  try{
+    await fetch(FORM_URL, {method:"POST", mode:"no-cors", body:buildBody(), signal:ctl.signal});
+    sendState = "ok";
+  }catch(e){ sendState = "fail"; }
+  clearTimeout(timer); paintStatus();
+}
+function paintStatus(){
+  const box = el("status"); if(!box) return;
+  const t = { sending:"Envoi en cours…", ok:"Questionnaire envoyé", fail:"L’envoi n’a pas abouti", idle:"" }[sendState];
+  box.querySelector(".eyebrow").textContent = t;
+  box.classList.toggle("bad", sendState==="fail");
+  const warn = el("failMsg"); if(warn) warn.style.display = sendState==="fail" ? "" : "none";
 }
 
 function endHTML(){
@@ -312,42 +380,46 @@ function endHTML(){
   const act = a.q1==="__other__" ? S.other.trim() : a.q1;
   const diff = (a.q4||[]).filter(x=>x!==NONE4);
   const diffHTML = diff.length ? `<div class="chips">${diff.map(d=>`<span>${esc(d)}</span>`).join("")}</div>` : "Aucune difficulté signalée";
+  const prog = (EMAIL_ON && PROGRAM_READY) ? `<p class="thanks">Votre programme arrive par e-mail à ${esc(S.email.trim())}.</p>` : "";
   return `<section class="screen end">
-    <div class="eyebrow">Questionnaire envoyé</div>
-    <h2>Merci d’avoir pris le temps de répondre</h2>
+    <div id="status"><div class="eyebrow">Envoi en cours…</div></div>
+    <div id="failMsg" class="failbox" style="display:none"><p>Vérifiez votre connexion, puis réessayez. Vos réponses sont conservées sur cet écran.</p><button type="button" class="btn primary" id="retry">Réessayer</button></div>
+    <h2 id="qt" tabindex="-1">Merci d’avoir pris le temps de répondre</h2>
     <p class="thanks">Vos réponses vont me permettre de mieux comprendre vos besoins et les exigences physiques de votre quotidien professionnel.</p>
+    ${prog}
     <dl class="recap" aria-label="Récapitulatif de vos réponses">
-      <div class="row"><dt>Votre profil</dt><dd>${esc(act||"")} · ${esc(a.q2||"")} chevaux par jour · ${esc(a.q3||"")} jours par semaine</dd></div>
+      <div class="row"><dt>Votre profil</dt><dd>${esc(act||"")}<br><span class="sub">${esc(a.q3||"")} jours par semaine · ${esc(a.q2||"")} chevaux par jour</span></dd></div>
       <div class="row"><dt>Ce qui coince</dt><dd>${diffHTML}</dd></div>
       <div class="row"><dt>Priorité</dt><dd>${esc(a.q6||"")}</dd></div>
-      <div class="row"><dt>Votre rythme</dt><dd>${esc(a.q8||"")} · ${esc(a.q7||"")}</dd></div>
+      <div class="row"><dt>Votre rythme</dt><dd>${esc(a.q8||"")}<br><span class="sub">${esc(a.q7||"")}</span></dd></div>
     </dl>
     <p class="sign">PAULYNE × SPUR<small>Préparer son corps pour mieux performer à cheval.</small></p>
   </section>`;
 }
 
 /* ───────── Contrôles ───────── */
-el("next").addEventListener("click", () => {
-  const s = S.step;
-  if(s>=1 && s<=8 && !valid(Q[s-1])) return;
-  go(1);
-});
+el("next").addEventListener("click", () => { if(!valid()) return; go(1); });
 el("prev").addEventListener("click", () => go(-1));
 document.addEventListener("keydown", e => {
-  if(e.target.tagName==="INPUT" && e.key!=="Enter") return;
   const s = S.step;
-  if(e.key==="Enter"){ if(!el("next").disabled && s<9) { e.preventDefault(); el("next").click(); } return; }
-  if(s>=1 && s<=8 && !e.metaKey && !e.ctrlKey && !e.altKey){
+  if(e.key==="Enter"){
+    if(e.target.id==="retry") return;
+    if(s<END && !el("next").disabled){ e.preventDefault(); el("next").click(); }
+    return;
+  }
+  if(e.target.tagName==="INPUT") return;
+  const q = qAt(s);
+  if(q && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.length===1){
     const i = "abcdefgh".indexOf(e.key.toLowerCase());
-    const q = Q[s-1];
     const all = q.other ? q.opts.concat("__other__") : q.opts;
-    if(e.key.length===1 && i>=0 && i<all.length){ e.preventDefault(); pick(q, all[i]); }
+    if(i>=0 && i<all.length){ e.preventDefault(); pick(q, all[i]); }
   }
 });
 
-/* ───────── Démarrage (reprend l'état si la page est rechargée) ───────── */
-function start(d){ if(d && typeof d.step==="number" && d.step<9){ S = Object.assign(S, d); } render(); }
-if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+/* ───────── Démarrage (reprend là où la personne s'était arrêtée) ───────── */
+load();
+if(S.step>=END) S.step = 0;
+render();
 </script>
 </body>
 </html>
