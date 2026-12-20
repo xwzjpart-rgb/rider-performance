@@ -42,6 +42,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-
 .photo{position:relative;overflow:hidden;background:var(--kaki-deep)}
 .photo .ph{position:absolute;inset:0;background-size:cover;background-position:center 42%;opacity:0;transition:opacity .9s ease}
 .photo .ph.on{opacity:1}
+.photo .ph{transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+.app[data-s=q] .photo .ph{filter:blur(7px) saturate(.92);transform:scale(1.12)}
 .photo .ph.empty{
   background:
     radial-gradient(120% 80% at 20% 10%,rgba(237,227,213,.22),transparent 60%),
@@ -118,6 +120,7 @@ h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-heigh
   .app[data-s=cover]{--phh:clamp(230px,46dvh,440px)}
   .app[data-s=cover] .photo .ph{background-position:center 50%}
   .photo .ph{background-position:center 44%}
+  .app[data-s=q] .photo .ph{filter:blur(5px) saturate(.92);transform:scale(1.1)}
   .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,34,28,.5),transparent 30%);pointer-events:none;z-index:1}
 .photo .brand{left:20px;top:18px}
   .photo .slot-label{bottom:20px}
@@ -230,7 +233,7 @@ function refreshNext(){ el("next").disabled = !valid(); }
 
 function render(){
   const s = S.step, scr = el("screen"), cls = "screen" + (dir<0 ? " back" : "");
-  el("app").dataset.s = (s===0) ? "cover" : "q";
+  el("app").dataset.s = (s===0) ? "cover" : (s===END ? "end" : "q");
   el("bar").style.width = Math.min(s,END)/END*100 + "%";
   el("nav").style.display = (s===END) ? "none" : "";
   el("prev").style.visibility = (s===0) ? "hidden" : "visible";
