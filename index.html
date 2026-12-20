@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rider Performance</title>
+<meta name="claude:search" content="Questionnaire immersif en plein écran pour cavaliers et professionnels équestres, une question par écran. On choisit ses réponses sur de grandes cartes, puis on obtient un récapitulatif personnalisé. Palette beige, kaki, taupe et terracotta, avec des emplacements pour photos. Proche d'un Typeform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : écran unique plein cadre. Colonne photo à gauche (bandeau en haut sur mobile), question à droite.
+   Titre en Archivo très large, texte en Karla. Un seul thème, volontairement (univers beige/kaki). */
+:root{
+  --bg:#EDE3D5; --paper:#F7F1E8; --ink:#4A3F36; --ink-soft:#7A6D61;
+  --kaki:#7B7C56; --kaki-deep:#5F6140; --terra:#B4694C; --line:#D8CAB7;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif; --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--terra);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.photo{position:relative;overflow:hidden;background:var(--kaki-deep)}
+.photo .ph{position:absolute;inset:0;background-size:cover;background-position:center;transition:opacity .5s}
+.photo .ph.empty{
+  background:
+    radial-gradient(120% 80% at 20% 10%,rgba(237,227,213,.22),transparent 60%),
+    radial-gradient(90% 70% at 90% 100%,rgba(180,105,76,.45),transparent 65%),
+    linear-gradient(160deg,#7B7C56,#4F513A);
+}
+.photo .ph.empty::after{content:"";position:absolute;inset:22px;border:1.5px dashed rgba(247,241,232,.4);border-radius:14px}
+.photo .slot-label{position:absolute;left:0;right:0;bottom:44px;text-align:center;color:rgba(247,241,232,.8);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.photo .brand{position:absolute;left:32px;top:28px;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:13px;letter-spacing:.18em;color:var(--paper);z-index:2}
+.progress{position:absolute;left:0;right:0;top:0;height:5px;background:rgba(74,63,54,.12);z-index:5}
+.progress i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s cubic-bezier(.3,.7,.2,1)}
+.stage{position:relative;min-width:0;display:flex;flex-direction:column;height:100%}
+.scroller{flex:1;min-height:0;overflow-y:auto;padding:clamp(28px,6vh,72px) clamp(20px,5vw,72px) 24px;display:flex;flex-direction:column}
+.screen{margin:auto 0;width:100%;max-width:620px;animation:in .45s cubic-bezier(.3,.7,.2,1) both}
+.screen.back{animation-name:inback}
+@keyframes in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes inback{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.ghost{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(88px,15vw,170px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(180,105,76,.55);letter-spacing:-.02em;margin-bottom:10px}
+.eyebrow{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--kaki-deep);margin-bottom:12px}
+h1,h2{font-family:var(--display);text-wrap:balance}
+h2{font-stretch:112%;font-weight:700;font-size:clamp(24px,3.2vw,34px);line-height:1.12;letter-spacing:-.01em}
+.hint{color:var(--ink-soft);margin-top:8px;font-size:15px}
+.opts{display:grid;gap:10px;margin-top:26px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;transition:transform .15s,border-color .15s,background .2s,color .2s}
+.opt:hover{border-color:var(--kaki);transform:translateY(-1px)}
+.opt .key{flex:none;width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-soft);transition:inherit}
+.opt .txt{flex:1;font-weight:500;line-height:1.3}
+.opt[aria-checked=true]{background:var(--kaki-deep);border-color:var(--kaki-deep);color:var(--paper)}
+.opt[aria-checked=true] .key{background:var(--terra);border-color:var(--terra);color:#fff}
+.opt[aria-checked=true] .key span{display:none}
+.opt[aria-checked=true] .key::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.other{display:none;margin-top:-2px}
+.other.on{display:block}
+.other input{width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid var(--kaki);background:var(--paper);font:inherit;color:var(--ink)}
+.nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(20px,5vw,72px) calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.btn{padding:14px 26px;border-radius:999px;font-weight:700;letter-spacing:.02em;transition:transform .15s,opacity .2s,background .2s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover:not(:disabled){background:var(--terra);transform:translateY(-1px)}
+.btn.primary:disabled{opacity:.28;cursor:not-allowed}
+.btn.ghosty{color:var(--ink-soft);padding-left:4px}
+.btn.ghosty:hover{color:var(--ink)}
+.kbd{color:var(--ink-soft);font-size:13px}
+</style>
+
+<style>
+.cover h1{font-stretch:125%;font-weight:900;font-size:clamp(44px,8vw,92px);line-height:.92;letter-spacing:-.025em;text-transform:uppercase;margin:6px 0 24px}
+.cover h1 em{font-style:normal;color:var(--terra)}
+.cover .lead{font-size:clamp(19px,2.2vw,23px);line-height:1.35;max-width:30ch;font-weight:500}
+.cover .meta{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+.chip{display:inline-block;padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:14px;font-weight:700;color:var(--kaki-deep);background:var(--paper)}
+.end h2{font-stretch:125%;font-weight:900;font-size:clamp(34px,5vw,54px);text-transform:uppercase;letter-spacing:-.02em;line-height:.98}
+.end p.thanks{margin-top:16px;max-width:46ch}
+.recap{margin-top:28px;display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.recap .row{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.recap dt{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--kaki-deep);padding-top:3px}
+.recap dd{margin:0;font-weight:500}
+.recap .chips{display:flex;flex-wrap:wrap;gap:8px}
+.recap .chips span{padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:15px}
+.sign{margin-top:28px;font-family:var(--display);font-stretch:125%;font-weight:800;letter-spacing:.14em;font-size:14px}
+.sign small{display:block;font-family:var(--body);font-stretch:100%;font-weight:500;letter-spacing:0;font-size:16px;color:var(--ink-soft);margin-top:4px}
+.sending{margin-top:20px;color:var(--ink-soft);font-size:14px}
+@media (max-width:820px){
+  body{font-size:16px}
+  .app{grid-template-columns:1fr;grid-template-rows:clamp(110px,19vh,190px) minmax(0,1fr)}
+  .photo .brand{left:20px;top:18px}
+  .photo .slot-label{bottom:20px}
+  .photo .ph.empty::after{inset:12px}
+  .scroller{padding-top:22px}
+  .ghost{font-size:76px}
+  .opts.two{grid-template-columns:1fr}
+  .recap .row{grid-template-columns:1fr;gap:4px}
+  .kbd{display:none}
+  .opt .key{display:none}
+  .nav{padding-left:20px;padding-right:20px}
+}
+@media (max-width:820px) and (max-height:700px){.app{grid-template-rows:84px minmax(0,1fr)}}
+</style>
+
+<div class="app" id="app">
+  <aside class="photo" aria-hidden="true">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="brand">PAULYNE × SPUR</div>
+    <div class="ph empty" id="ph"></div>
+    <div class="slot-label" id="slotLabel">Emplacement photo</div>
+  </aside>
+  <main class="stage">
+    <div class="scroller" id="scroller"><div id="screen"></div></div>
+    <nav class="nav" id="nav" aria-label="Navigation du questionnaire">
+      <button class="btn ghosty" id="prev" type="button">← Retour</button>
+      <span class="kbd" id="kbd">Appuyez sur Entrée ↵</span>
+      <button class="btn primary" id="next" type="button">Continuer</button>
+    </nav>
+  </main>
+</div>
+
+<script>
+/* ───────── Réglages ───────── */
+// Photos : mettre une URL ou une image encodée pour chaque écran (vide = emplacement réservé).
+const PHOTOS = { cover:"", q1:"", q2:"", q3:"", q4:"", q5:"", q6:"", q7:"", q8:"", end:"" };
+
+// Envoi vers le Google Form existant : les réponses arrivent dans la même feuille.
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdzZzDCckfH3AuuIdete4HMzFji1hXc7rwT49mYmbFfK97-BQ/formResponse";
+
+const NONE4 = "Aucune difficulté particulière";
+const NONE5 = "Je ne ressens pas de difficulté particulière";
+
+const Q = [
+  { id:"q1", entry:919995428, chap:"Votre activité", title:"Quelle est votre activité ?", type:"one", other:true,
+    opts:["Enseignant(e)","Cavalier(e) professionnel(le)","Cavalier(e) de commerce / valorisation","Cavalier(e) de compétition"] },
+  { id:"q2", entry:2129677923, chap:"Votre activité", title:"Combien de chevaux montez-vous par jour ?", type:"one",
+    opts:["1 à 3","4 à 6","7 à 10","Plus de 10"], cols:2 },
+  { id:"q3", entry:352247313, chap:"Votre activité", title:"Combien de jours par semaine montez-vous ?", type:"one",
+    opts:["1 à 2","3 à 4","5 à 6","7 (tous les jours)"], cols:2 },
+  { id:"q4", entry:2003018880, chap:"Votre corps à cheval", title:"Quelles difficultés physiques rencontrez-vous ?", hint:"Plusieurs réponses possibles.", type:"many", none:NONE4,
+    opts:["Manque de stabilité / fixité","Manque de mobilité du bassin","Manque de force / gainage","Déséquilibre droite / gauche","Fatigue physique / endurance","Douleurs ou inconforts","Difficulté à dissocier mes aides",NONE4] },
+  { id:"q5", entry:1233161713, chap:"Votre corps à cheval", title:"À quel moment ressentez-vous le plus ces difficultés ?", type:"one",
+    opts:["Dès les premiers chevaux","Après plusieurs chevaux","En fin de journée","Sur certains types de chevaux",NONE5] },
+  { id:"q6", entry:944198152, chap:"Vos objectifs", title:"Quel est votre objectif prioritaire ?", type:"one",
+    opts:["Améliorer ma posture à cheval","Gagner en stabilité et en fixité","Développer ma force physique","Améliorer ma mobilité","Corriger mes asymétries","Améliorer mon endurance","Moins subir la fatigue quotidienne"] },
+  { id:"q7", entry:1241857645, chap:"Vos objectifs", title:"Où souhaitez-vous vous entraîner ?", type:"one",
+    opts:["À la maison sans matériel","À la maison avec matériel","En salle de sport","Les deux"] },
+  { id:"q8", entry:1783614805, chap:"Vos objectifs", title:"Combien de temps pouvez-vous consacrer à votre préparation physique ?", type:"one",
+    opts:["15 à 20 minutes, 2 fois par semaine","30 minutes, 2 fois par semaine","30 à 45 minutes, 3 fois par semaine","Plus de 45 minutes"] }
+];
+
+/* ───────── État ───────── */
+let S = { step:0, ans:{}, other:"", sent:false };   // step 0 = couverture, 1..8 = questions, 9 = fin
+const el = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let dir = 1;
+
+function save(){ try{ window.claude?.hot?.snapshot(() => S); }catch(e){} }
+
+function setPhoto(key){
+  const ph = el("ph"), url = PHOTOS[key];
+  if(url){ ph.className="ph"; ph.style.backgroundImage = `url("${url}")`; el("slotLabel").style.display="none"; }
+  else   { ph.className="ph empty"; ph.style.backgroundImage=""; el("slotLabel").style.display=""; }
+}
+
+function valid(q){
+  const a = S.ans[q.id];
+  if(q.type==="many") return Array.isArray(a) && a.length>0;
+  if(!a) return false;
+  if(q.other && a==="__other__") return S.other.trim().length>0;
+  return true;
+}
+
+function render(){
+  const s = S.step, scr = el("screen");
+  const cls = "screen" + (dir<0 ? " back" : "");
+  el("bar").style.width = Math.min(s,8)/8*100 + "%";
+  el("nav").style.display = (s===9) ? "none" : "";
+  el("prev").style.visibility = (s===0) ? "hidden" : "visible";
+
+  if(s===0){
+    setPhoto("cover");
+    scr.innerHTML = `<section class="${cls} cover">
+      <div class="eyebrow">Questionnaire · Cavaliers &amp; professionnels</div>
+      <h1>Rider<br><em>Perfor&shy;mance</em></h1>
+      <p class="lead">Votre corps est votre premier outil de travail.</p>
+      <div class="meta"><span class="chip">2 minutes</span><span class="chip">8 questions</span></div>
+      <p class="hint" style="margin:0 0 4px;max-width:42ch">Un questionnaire rapide pour comprendre vos contraintes physiques, vos objectifs et les besoins liés à votre activité équestre.</p>
+    </section>`;
+    el("next").textContent = "Commencer"; el("next").disabled = false;
+    el("kbd").textContent = "Appuyez sur Entrée ↵";
+  } else if(s>=1 && s<=8){
+    const q = Q[s-1];
+    setPhoto(q.id);
+    const a = S.ans[q.id];
+    const keys = "ABCDEFGH";
+    const opts = q.opts.map((o,i)=>{
+      const on = q.type==="many" ? (a||[]).includes(o) : a===o;
+      return `<button type="button" class="opt" role="${q.type==="many"?"checkbox":"radio"}" aria-checked="${on}" data-v="${esc(o)}"><span class="key"><span>${keys[i]}</span></span><span class="txt">${esc(o)}</span></button>`;
+    }).join("");
+    const otherOn = a==="__other__";
+    const otherBtn = q.other ? `<button type="button" class="opt" role="radio" aria-checked="${otherOn}" data-v="__other__"><span class="key"><span>${keys[q.opts.length]}</span></span><span class="txt">Autre</span></button>
+      <div class="other ${otherOn?"on":""}"><input id="otherTxt" type="text" placeholder="Précisez votre activité" value="${esc(S.other)}" aria-label="Précisez votre activité" autocomplete="off"></div>` : "";
+    scr.innerHTML = `<section class="${cls}">
+      <div class="ghost" aria-hidden="true">${String(s).padStart(2,"0")}</div>
+      <div class="eyebrow">${esc(q.chap)} · ${s} sur 8</div>
+      <h2 id="qt">${esc(q.title)}</h2>
+      ${q.hint?`<p class="hint">${esc(q.hint)}</p>`:""}
+      <div class="opts ${q.cols===2?"two":""}" role="${q.type==="many"?"group":"radiogroup"}" aria-labelledby="qt">${opts}${otherBtn}</div>
+    </section>`;
+    el("next").textContent = s===8 ? "Envoyer" : "Continuer";
+    el("next").disabled = !valid(q);
+    el("kbd").textContent = q.type==="many" ? "Touches A à H pour cocher · Entrée ↵" : "Touches A à H pour choisir";
+    scr.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => pick(q, b.dataset.v)));
+    const ot = el("otherTxt");
+    if(ot) ot.addEventListener("input", e => { S.other = e.target.value; el("next").disabled = !valid(q); save(); });
+  } else {
+    setPhoto("end");
+    scr.innerHTML = endHTML();
+  }
+  el("scroller").scrollTop = 0;
+  save();
+}
+
+function pick(q, v){
+  if(q.type==="many"){
+    let a = (S.ans[q.id]||[]).slice();
+    if(v===q.none){ a = a.includes(v) ? [] : [v]; }
+    else { a = a.filter(x => x!==q.none); a = a.includes(v) ? a.filter(x=>x!==v) : a.concat(v); }
+    S.ans[q.id] = a;
+    refreshSelection(q);
+  } else {
+    S.ans[q.id] = v;
+    refreshSelection(q);
+    if(!(q.other && v==="__other__")){ setTimeout(() => { if(S.step===Q.indexOf(q)+1) go(1); }, 260); }
+    else setTimeout(() => el("otherTxt")?.focus(), 50);
+  }
+  save();
+}
+function refreshSelection(q){
+  const a = S.ans[q.id];
+  document.querySelectorAll(".opt").forEach(b => {
+    const v = b.dataset.v;
+    b.setAttribute("aria-checked", q.type==="many" ? (a||[]).includes(v) : a===v);
+  });
+  document.querySelector(".other")?.classList.toggle("on", a==="__other__");
+  el("next").disabled = !valid(q);
+}
+
+function go(d){
+  let t = S.step + d;
+  // Pas de difficulté physique : la question 5 n'a plus de sens, on la passe.
+  if(t===5 && (S.ans.q4||[]).length===1 && S.ans.q4[0]===NONE4){ S.ans.q5 = NONE5; t += d; }
+  if(t<0) return;
+  dir = d; S.step = t;
+  if(t===9) { render(); submit(); return; }
+  render();
+}
+
+/* ───────── Envoi ───────── */
+async function submit(){
+  if(S.sent) return;
+  const fd = new FormData();
+  Q.forEach(q => {
+    const a = S.ans[q.id];
+    if(q.type==="many") (a||[]).forEach(v => fd.append("entry."+q.entry, v));
+    else if(a==="__other__"){ fd.append("entry."+q.entry, "__other_option__"); fd.append("entry."+q.entry+".other_option_response", S.other.trim()); }
+    else if(a) fd.append("entry."+q.entry, a);
+  });
+  fd.append("pageHistory","0,1,2");
+  try{ await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:fd}); S.sent = true; }catch(e){ /* l'envoi n'est possible que depuis la version hébergée */ }
+  save();
+}
+
+function endHTML(){
+  const a = S.ans;
+  const act = a.q1==="__other__" ? S.other.trim() : a.q1;
+  const diff = (a.q4||[]).filter(x=>x!==NONE4);
+  const diffHTML = diff.length ? `<div class="chips">${diff.map(d=>`<span>${esc(d)}</span>`).join("")}</div>` : "Aucune difficulté signalée";
+  return `<section class="screen end">
+    <div class="eyebrow">Questionnaire envoyé</div>
+    <h2>Merci d’avoir pris le temps de répondre</h2>
+    <p class="thanks">Vos réponses vont me permettre de mieux comprendre vos besoins et les exigences physiques de votre quotidien professionnel.</p>
+    <dl class="recap" aria-label="Récapitulatif de vos réponses">
+      <div class="row"><dt>Votre profil</dt><dd>${esc(act||"")} · ${esc(a.q2||"")} chevaux par jour · ${esc(a.q3||"")} jours par semaine</dd></div>
+      <div class="row"><dt>Ce qui coince</dt><dd>${diffHTML}</dd></div>
+      <div class="row"><dt>Priorité</dt><dd>${esc(a.q6||"")}</dd></div>
+      <div class="row"><dt>Votre rythme</dt><dd>${esc(a.q8||"")} · ${esc(a.q7||"")}</dd></div>
+    </dl>
+    <p class="sign">PAULYNE × SPUR<small>Préparer son corps pour mieux performer à cheval.</small></p>
+  </section>`;
+}
+
+/* ───────── Contrôles ───────── */
+el("next").addEventListener("click", () => {
+  const s = S.step;
+  if(s>=1 && s<=8 && !valid(Q[s-1])) return;
+  go(1);
+});
+el("prev").addEventListener("click", () => go(-1));
+document.addEventListener("keydown", e => {
+  if(e.target.tagName==="INPUT" && e.key!=="Enter") return;
+  const s = S.step;
+  if(e.key==="Enter"){ if(!el("next").disabled && s<9) { e.preventDefault(); el("next").click(); } return; }
+  if(s>=1 && s<=8 && !e.metaKey && !e.ctrlKey && !e.altKey){
+    const i = "abcdefgh".indexOf(e.key.toLowerCase());
+    const q = Q[s-1];
+    const all = q.other ? q.opts.concat("__other__") : q.opts;
+    if(e.key.length===1 && i>=0 && i<all.length){ e.preventDefault(); pick(q, all[i]); }
+  }
+});
+
+/* ───────── Démarrage (reprend l'état si la page est rechargée) ───────── */
+function start(d){ if(d && typeof d.step==="number" && d.step<9){ S = Object.assign(S, d); } render(); }
+if(window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
